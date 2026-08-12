@@ -1,0 +1,26 @@
+# Godot 4.x 标准忽略规则
+
+# Godot 生成的缓存/导入目录(首次打开编辑器后生成)
+.godot/
+
+# 构建与导出产物
+build/
+exports/
+export_presets.cfg
+
+# 临时文件与编辑器备份
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+
+# Mono(本项目不使用 C#,保留规则以备将来参考)
+.mono/
+data_*/
+mono_crash.*.json
+
+# 操作系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini

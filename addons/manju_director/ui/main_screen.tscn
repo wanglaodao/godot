@@ -1,0 +1,1029 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://addons/manju_director/ui/main_screen.gd" id="1"]
+
+[ext_resource type="Script" path="res://addons/manju_director/ui/stage_drop_target.gd" id="2"]
+
+[ext_resource type="Script" path="res://addons/manju_director/ui/subtitle_overlay.gd" id="3"]
+
+[ext_resource type="Script" path="res://addons/manju_director/ui/fight_combo_popup.gd" id="4"]
+
+[ext_resource type="Script" path="res://addons/manju_director/ui/export_popup.gd" id="5"]
+
+[ext_resource type="Script" path="res://addons/manju_director/ui/ai_popup.gd" id="6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.14, 0.16, 0.19, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.35, 0.4, 1)
+
+[node name="MainScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="RootLayout" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="RootVBox" type="VBoxContainer" parent="RootLayout"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Toolbar" type="HBoxContainer" parent="RootLayout/RootVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NewShotButton" type="Button" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+text = "新建分镜"
+
+[node name="SaveButton" type="Button" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+text = "保存"
+
+[node name="LoadButton" type="Button" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+text = "加载"
+
+[node name="UndoButton" type="Button" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+text = "撤销"
+
+[node name="RedoButton" type="Button" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+disabled = true
+text = "重做"
+
+[node name="PreviewButton" type="Button" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+disabled = true
+text = "预览"
+
+[node name="ExportButton" type="Button" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+text = "导出"
+
+[node name="AiButton" type="Button" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+text = "AI 剧本"
+
+[node name="ToolbarSpacer" type="Control" parent="RootLayout/RootVBox/Toolbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MainSplit" type="HSplitContainer" parent="RootLayout/RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+split_offset = 220
+
+[node name="LeftLibrary" type="PanelContainer" parent="RootLayout/RootVBox/MainSplit"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="LibraryVBox" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LibraryTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "素材库"
+
+[node name="LibraryScroll" type="ScrollContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SectionMaps" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SectionMapsTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "地图"
+
+[node name="SectionMapsBody" type="MarginContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+
+[node name="SectionMapsInner" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps/SectionMapsBody"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ImportTilesetButton" type="Button" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps/SectionMapsBody/SectionMapsInner"]
+layout_mode = 2
+text = "导入瓦片集"
+
+[node name="SectionTilesetList" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps/SectionMapsBody/SectionMapsInner"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TilePickerBox" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps/SectionMapsBody/SectionMapsInner"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TilePickerTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps/SectionMapsBody/SectionMapsInner/TilePickerBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "选择瓦片"
+
+[node name="TileGrid" type="GridContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps/SectionMapsBody/SectionMapsInner/TilePickerBox"]
+layout_mode = 2
+columns = 4
+
+[node name="SectionMapsList" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionMaps/SectionMapsBody/SectionMapsInner"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SectionActors" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SectionActorsTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionActors"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "演员"
+
+[node name="SectionActorsBody" type="MarginContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionActors"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+
+[node name="SectionActorsInner" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionActors/SectionActorsBody"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ImportActorButton" type="Button" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionActors/SectionActorsBody/SectionActorsInner"]
+layout_mode = 2
+text = "导入演员"
+
+[node name="ActorEmptyLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionActors/SectionActorsBody/SectionActorsInner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+text = "暂无素材"
+
+[node name="ActorList" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionActors/SectionActorsBody/SectionActorsInner"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SectionProps" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SectionPropsTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionProps"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "道具"
+
+[node name="SectionPropsBody" type="MarginContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionProps"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+
+[node name="SectionPropsEmpty" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionProps/SectionPropsBody"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+text = "暂无素材"
+
+[node name="SectionEffects" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SectionEffectsTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionEffects"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "特效"
+
+[node name="SectionEffectsBody" type="MarginContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionEffects"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+
+[node name="SectionEffectsEmpty" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionEffects/SectionEffectsBody"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+text = "暂无素材"
+
+[node name="SectionSounds" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SectionSoundsTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionSounds"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "声音"
+
+[node name="SectionSoundsBody" type="MarginContainer" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionSounds"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+
+[node name="SectionSoundsEmpty" type="Label" parent="RootLayout/RootVBox/MainSplit/LeftLibrary/LibraryVBox/LibraryScroll/SectionSounds/SectionSoundsBody"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+text = "暂无素材"
+
+[node name="RightArea" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RightSplit" type="HSplitContainer" parent="RootLayout/RootVBox/MainSplit/RightArea"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+split_offset = 720
+
+[node name="StagePanel" type="PanelContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="StageVBox" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StageTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "舞台"
+
+[node name="StageToolbar" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="StageSizeLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageToolbar"]
+layout_mode = 2
+text = "1920 × 1080"
+
+[node name="StageLayerLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageToolbar"]
+layout_mode = 2
+text = "当前图层:地面"
+
+[node name="ModeToggleButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageToolbar"]
+layout_mode = 2
+tooltip_text = "切换舞台操作模式:选择模式可选中/移动演员,绘制模式可绘制瓦片"
+text = "选择模式"
+
+[node name="StageHintLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageToolbar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.72, 0.2, 1)
+text = ""
+
+[node name="StageToolbarSpacer" type="Control" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageToolbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StageNewButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageToolbar"]
+layout_mode = 2
+text = "新建舞台"
+
+[node name="SafeAreaRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SafeAreaCheck" type="CheckButton" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/SafeAreaRow"]
+layout_mode = 2
+button_pressed = true
+text = "显示字幕安全区"
+
+[node name="StageViewportWrap" type="Control" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="StageViewportContainer" type="SubViewportContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap"]
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+script = ExtResource("2")
+
+[node name="StageViewport" type="SubViewport" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap/StageViewportContainer"]
+disable_3d = true
+size = Vector2i(1920, 1080)
+
+[node name="StageRoot" type="Node2D" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap/StageViewportContainer/StageViewport"]
+
+[node name="StageBackground" type="ColorRect" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap/StageViewportContainer/StageViewport/StageRoot"]
+color = Color(0.1, 0.11, 0.13, 1)
+size = Vector2(1920, 1080)
+
+[node name="LayerGround" type="TileMapLayer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap/StageViewportContainer/StageViewport/StageRoot"]
+
+[node name="LayerWall" type="TileMapLayer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap/StageViewportContainer/StageViewport/StageRoot"]
+
+[node name="LayerDecor" type="TileMapLayer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap/StageViewportContainer/StageViewport/StageRoot"]
+
+[node name="StageActors" type="Node2D" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap/StageViewportContainer/StageViewport/StageRoot"]
+
+[node name="LayerForeground" type="TileMapLayer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap/StageViewportContainer/StageViewport/StageRoot"]
+
+[node name="SubtitleOverlay" type="PanelContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/StagePanel/StageVBox/StageViewportWrap"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3")
+
+[node name="PropertiesPanel" type="PanelContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="PropertiesVBox" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PropertiesTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "属性设置"
+
+[node name="PropertiesPlaceholder" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+autowrap_mode = 2
+text = "选中对象后在此编辑属性"
+
+[node name="ActorPropsBox" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ActorPropsName" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "演员"
+
+[node name="ActorPropsPosXRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PosXLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsPosXRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "位置 X"
+
+[node name="PosXSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsPosXRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+min_value = -100000.0
+step = 1.0
+
+[node name="ActorPropsPosYRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PosYLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsPosYRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "位置 Y"
+
+[node name="PosYSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsPosYRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+min_value = -100000.0
+step = 1.0
+
+[node name="ActorPropsScaleXRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ScaleXLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsScaleXRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "缩放 X"
+
+[node name="ScaleXSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsScaleXRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+min_value = 0.1
+step = 0.1
+value = 1.0
+
+[node name="ActorPropsScaleYRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ScaleYLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsScaleYRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "缩放 Y"
+
+[node name="ScaleYSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsScaleYRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+min_value = 0.1
+step = 0.1
+value = 1.0
+
+[node name="ActorPropsFlipRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FlipHCheck" type="CheckButton" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsFlipRow"]
+layout_mode = 2
+text = "水平翻转"
+
+[node name="FlipVCheck" type="CheckButton" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox/ActorPropsFlipRow"]
+layout_mode = 2
+text = "垂直翻转"
+
+[node name="ActorPropsDeleteButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/ActorPropsBox"]
+layout_mode = 2
+text = "删除演员"
+
+[node name="CommandPropsBox" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CommandPropsName" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "指令属性"
+
+[node name="CommandStartRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandStartLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandStartRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "开始时间"
+
+[node name="CommandStartSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandStartRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+step = 0.1
+
+[node name="CommandActorRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandActorLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandActorRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "演员"
+
+[node name="CommandActorOption" type="OptionButton" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandActorRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CommandDurationRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandDurationLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandDurationRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "持续时间"
+
+[node name="CommandDurationSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandDurationRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+min_value = 0.0
+step = 0.1
+value = 1.0
+
+[node name="CommandTargetXRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandTargetXLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandTargetXRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "目标 X"
+
+[node name="CommandTargetXSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandTargetXRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+min_value = -100000.0
+step = 1.0
+
+[node name="CommandTargetYRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandTargetYLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandTargetYRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "目标 Y"
+
+[node name="CommandTargetYSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandTargetYRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+min_value = -100000.0
+step = 1.0
+
+[node name="CommandFlipRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandFlipCheck" type="CheckButton" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandFlipRow"]
+layout_mode = 2
+text = "水平翻转"
+
+[node name="CommandAnimRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandAnimLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandAnimRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "动作"
+
+[node name="CommandAnimOption" type="OptionButton" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandAnimRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CommandSayTextRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandSayTextLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandSayTextRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "文本"
+
+[node name="CommandSayTextEdit" type="TextEdit" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandSayTextRow"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CommandKnockbackRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandKnockbackLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandKnockbackRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "后退距离"
+
+[node name="CommandKnockbackSpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandKnockbackRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+min_value = 0.0
+step = 5.0
+value = 60.0
+
+[node name="CommandIntensityRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandIntensityLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandIntensityRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "强度"
+
+[node name="CommandIntensitySpin" type="SpinBox" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandIntensityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100000.0
+min_value = 0.0
+step = 1.0
+value = 12.0
+
+[node name="CommandSoundHintRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CommandSoundHintLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandSoundHintRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "音频"
+
+[node name="CommandSoundHintValue" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox/CommandSoundHintRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "音频由后期剪辑添加"
+
+[node name="CommandDeleteButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/RightSplit/PropertiesPanel/PropertiesVBox/CommandPropsBox"]
+layout_mode = 2
+text = "删除指令"
+
+[node name="BottomBar" type="PanelContainer" parent="RootLayout/RootVBox/MainSplit/RightArea"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="BottomHBox" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ShotsColumn" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="ShotsTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "分镜列表"
+
+[node name="ShotsEmpty" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "暂无分镜"
+
+[node name="ShotsList" type="ItemList" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+visible = false
+allow_reselect = false
+auto_height = false
+max_columns = 0
+same_column_width = false
+fixed_icon_size = Vector2i(0, 0)
+icon_mode = 0
+icon_scale = 1.0
+select_mode = 0
+max_text_lines = 1
+
+[node name="ShotButtons" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="CopyShotButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn/ShotButtons"]
+layout_mode = 2
+disabled = true
+text = "复制分镜"
+
+[node name="RenameShotButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn/ShotButtons"]
+layout_mode = 2
+disabled = true
+text = "重命名"
+
+[node name="MoveUpButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn/ShotButtons"]
+layout_mode = 2
+disabled = true
+text = "上移"
+
+[node name="MoveDownButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn/ShotButtons"]
+layout_mode = 2
+disabled = true
+text = "下移"
+
+[node name="DeleteShotButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/ShotsColumn/ShotButtons"]
+layout_mode = 2
+disabled = true
+text = "删除"
+
+[node name="TimelineColumn" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="TimelineTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/TimelineColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "指令时间轴"
+
+[node name="PlayheadRow" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/TimelineColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlayheadSlider" type="HSlider" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/TimelineColumn/PlayheadRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 10.0
+step = 0.1
+
+[node name="TimeLabel" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/TimelineColumn/PlayheadRow"]
+layout_mode = 2
+text = "当前:0.0 秒 / 总长:10.0 秒"
+
+[node name="AddCommandMenu" type="MenuButton" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/TimelineColumn"]
+layout_mode = 2
+text = "添加指令"
+
+[node name="TimelineEmpty" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/TimelineColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+text = "暂无指令"
+
+[node name="CommandList" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/TimelineColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="PlaybackColumn" type="VBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlaybackTitle" type="Label" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/PlaybackColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "播放控制"
+
+[node name="PlaybackButtons" type="HBoxContainer" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/PlaybackColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PlayButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/PlaybackColumn/PlaybackButtons"]
+layout_mode = 2
+text = "播放"
+
+[node name="PauseButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/PlaybackColumn/PlaybackButtons"]
+layout_mode = 2
+text = "暂停"
+
+[node name="StopButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/PlaybackColumn/PlaybackButtons"]
+layout_mode = 2
+text = "停止"
+
+[node name="RestartButton" type="Button" parent="RootLayout/RootVBox/MainSplit/RightArea/BottomBar/BottomHBox/PlaybackColumn/PlaybackButtons"]
+layout_mode = 2
+text = "从头播放"
+
+[node name="StageSettingsPopup" type="Popup" parent="."]
+content_margin_left = 12
+content_margin_top = 12
+content_margin_right = 12
+content_margin_bottom = 12
+title = "新建舞台"
+
+[node name="PopupVBox" type="VBoxContainer" parent="StageSettingsPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="PopupHint" type="Label" parent="StageSettingsPopup/PopupVBox"]
+layout_mode = 2
+text = "创建固定尺寸舞台(宽 × 高)"
+
+[node name="WidthRow" type="HBoxContainer" parent="StageSettingsPopup/PopupVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WidthLabel" type="Label" parent="StageSettingsPopup/PopupVBox/WidthRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "宽度"
+
+[node name="WidthSpin" type="SpinBox" parent="StageSettingsPopup/PopupVBox/WidthRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 8192.0
+min_value = 64.0
+value = 1920.0
+
+[node name="HeightRow" type="HBoxContainer" parent="StageSettingsPopup/PopupVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeightLabel" type="Label" parent="StageSettingsPopup/PopupVBox/HeightRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "高度"
+
+[node name="HeightSpin" type="SpinBox" parent="StageSettingsPopup/PopupVBox/HeightRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 8192.0
+min_value = 64.0
+value = 1080.0
+
+[node name="PopupButtons" type="HBoxContainer" parent="StageSettingsPopup/PopupVBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="ConfirmButton" type="Button" parent="StageSettingsPopup/PopupVBox/PopupButtons"]
+layout_mode = 2
+text = "确定"
+
+[node name="CancelButton" type="Button" parent="StageSettingsPopup/PopupVBox/PopupButtons"]
+layout_mode = 2
+text = "取消"
+
+[node name="TilesetFileDialog" type="FileDialog" parent="."]
+size = Vector2i(720, 480)
+file_mode = 0
+access = 2
+title = "选择瓦片图片"
+filters = PackedStringArray("*.png ; PNG 图片", "*.jpg ; JPG 图片", "*.jpeg ; JPEG 图片", "*.bmp ; BMP 图片", "*.webp ; WebP 图片")
+
+[node name="ActorFileDialog" type="FileDialog" parent="."]
+size = Vector2i(720, 480)
+file_mode = 0
+access = 2
+title = "选择角色图片"
+filters = PackedStringArray("*.png ; PNG 图片", "*.jpg ; JPG 图片", "*.jpeg ; JPEG 图片", "*.bmp ; BMP 图片", "*.webp ; WebP 图片")
+
+[node name="TileSizePopup" type="Popup" parent="."]
+content_margin_left = 12
+content_margin_top = 12
+content_margin_right = 12
+content_margin_bottom = 12
+title = "瓦片尺寸"
+
+[node name="SizePopupVBox" type="VBoxContainer" parent="TileSizePopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="SizePopupHint" type="Label" parent="TileSizePopup/SizePopupVBox"]
+layout_mode = 2
+text = "输入瓦片宽高(图片将按此尺寸均分为瓦片)"
+
+[node name="TileWidthRow" type="HBoxContainer" parent="TileSizePopup/SizePopupVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TileWidthLabel" type="Label" parent="TileSizePopup/SizePopupVBox/TileWidthRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "宽度"
+
+[node name="TileWidthSpin" type="SpinBox" parent="TileSizePopup/SizePopupVBox/TileWidthRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 512.0
+min_value = 8.0
+value = 32.0
+
+[node name="TileHeightRow" type="HBoxContainer" parent="TileSizePopup/SizePopupVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TileHeightLabel" type="Label" parent="TileSizePopup/SizePopupVBox/TileHeightRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "高度"
+
+[node name="TileHeightSpin" type="SpinBox" parent="TileSizePopup/SizePopupVBox/TileHeightRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 512.0
+min_value = 8.0
+value = 32.0
+
+[node name="SizePopupButtons" type="HBoxContainer" parent="TileSizePopup/SizePopupVBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="SizeConfirmButton" type="Button" parent="TileSizePopup/SizePopupVBox/SizePopupButtons"]
+layout_mode = 2
+text = "确定"
+
+[node name="SizeCancelButton" type="Button" parent="TileSizePopup/SizePopupVBox/SizePopupButtons"]
+layout_mode = 2
+text = "取消"
+
+[node name="LoadConfirmPopup" type="Popup" parent="."]
+content_margin_left = 12
+content_margin_top = 12
+content_margin_right = 12
+content_margin_bottom = 12
+title = "确认加载"
+
+[node name="LoadConfirmVBox" type="VBoxContainer" parent="LoadConfirmPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="LoadConfirmHint" type="Label" parent="LoadConfirmPopup/LoadConfirmVBox"]
+layout_mode = 2
+text = "将覆盖当前未保存内容,继续?"
+
+[node name="LoadConfirmButtons" type="HBoxContainer" parent="LoadConfirmPopup/LoadConfirmVBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="LoadConfirmButton" type="Button" parent="LoadConfirmPopup/LoadConfirmVBox/LoadConfirmButtons"]
+layout_mode = 2
+text = "确定"
+
+[node name="LoadCancelButton" type="Button" parent="LoadConfirmPopup/LoadConfirmVBox/LoadConfirmButtons"]
+layout_mode = 2
+text = "取消"
+
+[node name="RenameShotPopup" type="Popup" parent="."]
+content_margin_left = 12
+content_margin_top = 12
+content_margin_right = 12
+content_margin_bottom = 12
+title = "重命名分镜"
+
+[node name="RenameVBox" type="VBoxContainer" parent="RenameShotPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="RenameHint" type="Label" parent="RenameShotPopup/RenameVBox"]
+layout_mode = 2
+text = "输入新的分镜名称"
+
+[node name="RenameLineEdit" type="LineEdit" parent="RenameShotPopup/RenameVBox"]
+layout_mode = 2
+
+[node name="RenameButtons" type="HBoxContainer" parent="RenameShotPopup/RenameVBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="RenameConfirmButton" type="Button" parent="RenameShotPopup/RenameVBox/RenameButtons"]
+layout_mode = 2
+text = "确定"
+
+[node name="RenameCancelButton" type="Button" parent="RenameShotPopup/RenameVBox/RenameButtons"]
+layout_mode = 2
+text = "取消"
+
+[node name="DeleteShotPopup" type="Popup" parent="."]
+content_margin_left = 12
+content_margin_top = 12
+content_margin_right = 12
+content_margin_bottom = 12
+title = "删除分镜"
+
+[node name="DeleteVBox" type="VBoxContainer" parent="DeleteShotPopup"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="DeleteShotHint" type="Label" parent="DeleteShotPopup/DeleteVBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "确定删除分镜「」?此操作可通过撤销恢复"
+
+[node name="DeleteButtons" type="HBoxContainer" parent="DeleteShotPopup/DeleteVBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="DeleteConfirmButton" type="Button" parent="DeleteShotPopup/DeleteVBox/DeleteButtons"]
+layout_mode = 2
+text = "确定"
+
+[node name="DeleteCancelButton" type="Button" parent="DeleteShotPopup/DeleteVBox/DeleteButtons"]
+layout_mode = 2
+text = "取消"
+
+[node name="FightComboPopup" type="Popup" parent="."]
+script = ExtResource("4")
+
+[node name="ExportPopup" type="Popup" parent="."]
+script = ExtResource("5")
+
+[node name="AiPopup" type="Popup" parent="."]
+script = ExtResource("6")
